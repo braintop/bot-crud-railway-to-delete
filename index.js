@@ -8,7 +8,6 @@ bot.command('add', async (ctx) => {
   if (!text) {
     return ctx.reply('כתבו משימה אחרי הפקודה, למשל: /add לקנות חלב')
   }
-  await db.query('INSERT INTO tasks (text) VALUES ($1)', [text])
 
   await db.query(
     'INSERT INTO tasks (text, user_id) VALUES ($1, $2)',
