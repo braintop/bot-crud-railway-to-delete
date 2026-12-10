@@ -48,5 +48,11 @@ bot.on('callback_query:data', async (ctx) => {
   }
 })
 
+bot.command('clear', async (ctx) => {
+  await db.query('DELETE FROM tasks')
+  ctx.reply('נמחקו כל המשימות')
+})
+
+
 bot.start()
 console.log('הבוט רץ...')
