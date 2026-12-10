@@ -53,6 +53,13 @@ bot.command('clear', async (ctx) => {
   ctx.reply('נמחקו כל המשימות')
 })
 
+bot.command('count', async (ctx) => {
+  const result = await db.query('SELECT COUNT(*) FROM tasks')
+  const count = result.rows[0].count
+  ctx.reply('יש ' + count + ' משימות')
+})
+
+
 
 bot.start()
 console.log('הבוט רץ...')
