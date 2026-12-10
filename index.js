@@ -9,12 +9,22 @@ bot.command('add', async (ctx) => {
     return ctx.reply('כתבו משימה אחרי הפקודה, למשל: /add לקנות חלב')
   }
   await db.query('INSERT INTO tasks (text) VALUES ($1)', [text])
+
+  await db.query(
+    'INSERT INTO tasks (text, user_id) VALUES ($1, $2)',
+    [text, ctx.from.id]
+  )
+  
+
   ctx.reply('נשמר ✅ ' + text)
 })
 
 bot.command('list', async (ctx) => {
-  const result = await db.query('SELECT * FROM tasks ORDER BY id')
-  if (result.rows.length === 0) {
+  const result = await db.query(
+    'SELECT * FROM tasks WHERE user_id = $1 ORDER BY id',
+    [ctx.from.id]
+  )
+    if (result.rows.length === 0) {
     return ctx.reply('אין משימות 🎉')
   }
   for (const task of result.rows) {
